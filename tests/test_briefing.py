@@ -8,6 +8,7 @@ from unittest.mock import patch
 
 from src.briefing import SUBLET_STATUS, briefing
 from src.exchange import PILOTS, save
+from src.health_check import CHECKS
 
 
 class BriefingTests(TestCase):
@@ -53,7 +54,9 @@ class BriefingTests(TestCase):
         empty = self.read()
         self.assertEqual(empty['items'], [])
         self.assertRegex(empty['as_of_kst'], r'^\d{4}-\d{2}-\d{2}$')
-        self.assertEqual(set(empty['acquisition']), set(PILOTS))
+        self.assertEqual(set(empty['acquisition']), set(PILOTS) | set(CHECKS))
+        self.assertEqual(empty['acquisition']['scout']['board']['latency_ms'], 4230)
+        self.assertEqual(empty['acquisition']['scout']['credits'], 0)
         record = empty['acquisition']['redactor']
         self.assertEqual((record['creator'], record['status'], record['credits']), ('nianniaw', 'acquired', 5))
         self.snapshot('weather', 'San Francisco. Temperature 18 C.')

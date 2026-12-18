@@ -262,7 +262,9 @@ function showBriefing(view, briefing) {
     const source = text('div', null, 'briefing-source');
     const status = agent.status === 'acquired' ? '구매 완료 · ' + agent.credits + '크레딧' : '판매자 승인 대기';
     source.append(text('strong', agent.name + ' · ' + agent.creator), text('span', status));
-    if (item) {
+    if (agent.board) {
+      source.append(scoutRecord(agent.board));
+    } else if (item) {
       const stamp = text('time', '테스트 회신 ' + item.received_at.replace('T',' ').replace('Z',' UTC'));
       stamp.dateTime = item.received_at;
       source.append(stamp);
@@ -428,12 +430,26 @@ function editExample() {
   $('testButton').replaceChildren(icon(chat ? 'chat' : 'play'), chat ? '메시지 보내기' : '단독 실행');
 }
 
+function scoutRecord(card) {
+  const body = text('span');
+  const link = text('a', 'Kingmaker Scout');
+  link.href = card.source;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  body.append(link, ' · 대회 출품본 ' + card.observed.slice(0,10) + ' 관측 · 응답 ' +
+    (card.latency_ms / 1000).toFixed(2) + '초 · ' + card.score + '/100점');
+  if (card.slow) body.append(' · 응답에 5초 이상 걸렸습니다. 재전송 전에 기존 대화를 확인하세요.');
+  return body;
+}
+
 function chooseAgent(agent) {
   selected = agent;
   $('agents').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === agent.id));
   $('name').textContent = agent.name + ' 에이전트';
   $('action').textContent = agent.action;
   $('address').textContent = agent.address;
+  $('scoutRecord').hidden = !agent.winterhack_check;
+  $('scoutRecord').replaceChildren(...(agent.winterhack_check ? [scoutRecord(agent.winterhack_check)] : []));
   $('description').textContent = descriptions[Number(agent.id) - 1];
   $('asiNotice').hidden = !(onlineText && ['06','07'].includes(agent.id));
   $('testButton').disabled = false;

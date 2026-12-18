@@ -1,6 +1,6 @@
 # RoomPilot demo film
 
-The [English walkthrough](../../docs/RoomPilot-demo.mp4) runs for 2 minutes 50 seconds. It visualizes a recorded local run using animated diagrams and captions. The published edition also presents translated excerpts from a separate ASI:One booking conversation and credits two external agent trials. The venue, calendar, settlement and faults are simulated. The soundtrack comes from the synthesizer in [score.py](score.py).
+The [English walkthrough](../../docs/RoomPilot-demo.mp4) runs for 2 minutes 50 seconds. It visualizes a recorded local run using animated diagrams and captions. The published edition also presents translated excerpts from a separate ASI:One booking conversation and credits two SUBLET purchases and a weather trial. The Kingmaker Scout scores and reply times come from a public board snapshot taken at 22:34 UTC on December 18, 2026. The venue, calendar, settlement and faults are simulated. The soundtrack comes from the synthesizer in [score.py](score.py).
 
 ## Reproduce the film
 
@@ -20,6 +20,7 @@ By default, the evidence scenes show the local chat transcript and the 18-step e
 
 - `data/demo_evidence.json` may contain an `asi` array with `question` and `answer` strings. Up to two exchanges appear as transcript excerpts. A reviewed `data/video/asi.png` capture takes precedence over the transcript.
 - The same JSON file may contain a `partners` array with `name`, `creator` and `reply` strings. Up to three credited responses appear. These records alone do not prove marketplace purchases.
+- The published edition adds independently checked SUBLET library records under `library` with a separate public board snapshot under `scoreboard`. A trial reply alone never counts as a purchase.
 - Only add content that may be published. Remove private account details, approvals, keys and personal data first. Verify each claim and visually inspect the resulting frames before sharing. Keep the entire `data/` directory private.
 
 After changes to these inputs, rerun the preview with `--reuse-run`. Rebuild the evidence scenes and closing card with `.venv/bin/python -B scripts/render_demo.py --reuse-run --scenes 11 12 13 14` if the other scene files from the same render are still available.

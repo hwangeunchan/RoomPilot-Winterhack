@@ -22,7 +22,7 @@ Try individual checks in a new ASI:One chat with `@roompilot-negotiate demo`, `@
 
 ## How external agents can help
 
-The [booking briefing](src/briefing.py) accepts previously collected trial responses from three independent tools. Need-to-Know Redactor by **nianniaw** helps prepare a shareable schedule, Current Weather Data by **dbakhru** supplies a timestamped observation, and DEADLINEDESK by **bubbs19** can supply a cancellation deadline. Each item appears only when its response passes validation. Trial responses do not prove a marketplace purchase. See the [trading notes](docs/TRADING.md) for the integration details.
+We acquired **Need-to-Know Redactor** and **Kingmaker Scout** on SUBLET. The [booking briefing](src/briefing.py) combines a shareable schedule with a record of how quickly our public booking agent responded to an independent test. Send `@roompilot-book health` to see the Kingmaker board snapshot. Need-to-Know Redactor by **nianniaw** helps prepare a shareable schedule, Current Weather Data by **dbakhru** supplies a timestamped observation, and DEADLINEDESK by **bubbs19** can supply a cancellation deadline. Each item appears only when its response passes validation. Trial responses do not prove a marketplace purchase. See the [trading notes](docs/TRADING.md) for the integration details.
 
 ## Winterhack agents
 

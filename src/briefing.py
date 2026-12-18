@@ -5,6 +5,7 @@ import re
 
 from .contracts import ZONE
 from .exchange import PILOTS, Stop, cached
+from .health_check import CHECKS
 
 
 # Public project record from the official SUBLET form. Update this date and the
@@ -14,7 +15,36 @@ SUBLET_STATUS = {
     'redactor': ('acquired', 5),
     'weather': ('pending', None),
     'deadline': ('pending', None),
+    'scout': ('acquired', 0),
+    'pulse': ('pending', None),
 }
+
+# Manually transcribed from the purchased Scout's public standings on Dec 18.
+# These measurements refer only to the original Winterhack listings.
+BOARD_URL = 'https://kingmaker-209671788628.us-central1.run.app/'
+BOARD_READ_AT = '2026-12-18T22:34:00Z'
+SCORES = {'05': (4230, 70), '01': (8610, 62), '08': (6280, 61)}
+
+
+def published_check(number):
+    if number not in SCORES:
+        return None
+    latency, score = SCORES[number]
+    return dict(source=BOARD_URL, observed=BOARD_READ_AT, latency_ms=latency,
+                score=score, slow=latency > 5000)
+
+
+def scout_summary(number, *, english=False):
+    card = published_check(number)
+    if not card:
+        return ''
+    seconds = card['latency_ms'] / 1000
+    day = card['observed'][:10]
+    if english:
+        return (f"Kingmaker Scout · Winterhack listing on {day} · {seconds:.2f}s · "
+                f"{card['score']}/100. This is a recorded reply, not live uptime.")
+    return (f"Kingmaker Scout · 대회 출품본 {day} 기록 · "
+            f"응답 {seconds:.2f}초 · 평가 {card['score']}/100")
 
 
 # Trial inputs were fixed. Only reuse date-sensitive advice for that exact slot.
@@ -76,12 +106,16 @@ def briefing(folder: Path, state: str, quote: dict | None):
     if state not in ('AWAITING_APPROVAL', 'CONFIRMED') or not quote or quote['provider_id'] != 'demo':
         return None
     result = dict(mode='trial', as_of_kst=SUBLET_AS_OF_KST, acquisition={}, items=[], pending=[])
-    for key, pilot in PILOTS.items():
+    for key, pilot in (PILOTS | CHECKS).items():
         # A trial reply does not establish ownership. A purchase does not establish
         # successful delivery either. Show both records independently.
         status, credits = SUBLET_STATUS[key]
         result['acquisition'][key] = dict(name=pilot.name, creator=pilot.creator, address=pilot.address,
                                           status=status, credits=credits)
+        if key in CHECKS:
+            if key == 'scout':
+                result['acquisition'][key]['board'] = published_check('05')
+            continue
         try:
             record = cached(folder, key)
         except Stop:

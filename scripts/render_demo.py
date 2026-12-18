@@ -30,7 +30,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 from demo_assets.score import score
 
 W,H,FPS = 1600,900,24
-DUR = (7.5,10,12.5,10,12.5,12.5,12.5,12.5,12.5,10,10,12.5,12.5,12.5,10)
+DUR = (7.5,10,12.5,10,12.5,12.5,12.5,12.5,12.5,10,10,10,10,17.5,10)
 assert sum(DUR)==170
 FF = imageio_ffmpeg.get_ffmpeg_exe()
 WEB=(ROOT/'web/index.html').read_text()
@@ -581,9 +581,62 @@ def public_chat(c,s,t):
                    'These chat excerpts are translated from Korean. The venue is simulated.']
                   if first else ['We approved the quote using its request and approval IDs.',
                                   'RoomPilot returned a confirmation number and the cancellation deadline.',
-                                  'The confirmation also included results from two external agent trials.']))
+                                  'The confirmation also included a redacted schedule and a weather observation.']))
+
+def library_view(c,s,t):
+    redactor,scout=EVIDENCE['library']
+    weather=EVIDENCE['partners'][1]
+    board=EVIDENCE['scoreboard']
+    if t<8.2:
+        c.header('Two SUBLET purchases and one trial.', 'Library and usage', t)
+        rows=[(redactor,'Removed an email from a sample schedule.'),
+              (scout,'Tracks how our three public agents respond.'),
+              (weather,'14°C at Oakland airport on Dec 18, 2026.')]
+        for i,(asset,summary) in enumerate(rows):
+            when=.15+i*.95
+            if t<when:continue
+            y=234+i*171+fade(t,when)
+            c.panel(72,y,1456,147)
+            c.text(110,y+49,asset['name'],32,INK,BOLD,lim=434)
+            c.text(110,y+105,'by '+asset['creator'],24,MUTED,DEMI)
+            if 'credits' in asset:
+                c.chip(575,y+73,f"{asset['credits']} CREDITS",GREEN,SAGE,21)
+            else:
+                c.chip(575,y+73,'TRIAL ONLY',BLUE,LIGHT,21)
+            c.text(826,y+74,summary,27,INK,DEMI,lim=660)
+        caption=['Need-to-Know Redactor removed an email before we shared the room details.',
+                 'The SUBLET library lists both Redactor and Kingmaker Scout.',
+                 'The weather trial supplied a nearby airport observation for context.'][min(2,int(t/2.72))]
+        c.footer(s,t,[caption])
+        return
+    since=t-8.2
+    c.header('What did Kingmaker Scout reveal?', 'Public board snapshot', since)
+    c.panel(73,231,1453,492)
+    c.text(111,287,'Kingmaker Scout',34,INK,BOLD)
+    c.text(445,287,'by '+scout['creator'],24,MUTED,DEMI)
+    stamp=datetime.fromisoformat(board['snapshot_utc']).strftime('%d %b %Y   /   %H:%M UTC').upper()
+    c.text(1482,287,stamp,24,BLUE,MONO,'r')
+    c.line(110,341,1482,341,'#D7E4FF',2)
+    c.text(111,388,'ROOMPILOT AGENT',21,MUTED,MONO)
+    c.text(570,388,'REPLY TIME',21,MUTED,MONO)
+    c.text(1454,388,'SCORE',21,MUTED,MONO,'r')
+    for i,item in enumerate(board['agents']):
+        when=.3+i*.57
+        if since<when: continue
+        y=464+i*92+fade(since,when)
+        c.text(112,y,item['role'],32,INK,BOLD)
+        c.text(570,y,f"{item['seconds']:.2f} s",30,INK,MONO)
+        c.box(835,y-13,407,26,LIGHT,13)
+        c.box(835,y-13,4.07*item['score']*phase(since,when,.8),26,BLUE,13)
+        c.text(1454,y,f"{item['score']} / 100",30,BLUE,MONO,'r')
+    caption=['The Kingmaker public board recorded replies from all three RoomPilot agents.',
+             'We use these scores and reply times in the health view.',
+             'Negotiator took the longest to reply. That guides our next prompt revision.'][min(2,int(since/3.1))]
+    c.footer(s,t,[caption])
 
 def public_trials(c,s,t):
+    if len(EVIDENCE.get('library',[]))==2 and EVIDENCE.get('scoreboard'):
+        return library_view(c,s,t)
     c.header('Two external agents in the confirmation.', 'Trial replies  /  Excerpts', t)
     for i,r in enumerate(EVIDENCE['partners']):
         when=.25+3.8*i

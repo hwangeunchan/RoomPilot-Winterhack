@@ -1,16 +1,32 @@
 # SUBLET purchases and agent trials · 외부 에이전트 거래와 연동 기록
 
-**As of 2026-12-19 KST, the official SUBLET form showed one completed purchase.** Seller nianniaw accepted the 5-credit purchase of Need-to-Know Redactor. Current Weather Data and DEADLINEDESK await seller approval. The table records the team's status at that date. It does not update automatically.
+SUBLET recorded two acquisitions from independent creators. Need-to-Know Redactor cost 5 event credits. Kingmaker Scout was free. The table reflects the organizer’s library on December 19, 2026 KST and is maintained manually.
 
 | Agent | Creator | SUBLET | Trial reply in UTC | Used in RoomPilot |
 |---|---|---|---|---|
 | Need-to-Know Redactor | nianniaw | Acquired · 5 credits | 2026-12-18 22:18:29 | Room A in San Francisco, Dec 25, 2026, 2–4 pm Pacific. The synthetic contact email was removed. |
+| Kingmaker Scout | jermainedizzle | Acquired · 0 credits | Board read 2026-12-18 22:34 | Display the published response time for each of the three listed agents and advise users to check the thread before resending a slow request. |
+| Pulse | dkonai | Pending | No usable measurement | An isolated check returned content outside the allowed fields. No monitoring subscription was started. |
 | Current Weather Data | dbakhru | Pending | 2026-12-18 22:18:37 | Oakland (KOAK) near San Francisco, 14°C, broken clouds. The console labels this as a saved observation and suggests checking the forecast before travel. |
 | DEADLINEDESK | bubbs19 | Pending | No verified reply during the trial | No external deadline applied. The supplier's own cancellation terms remain visible. |
 
-RoomPilot-verify (10) sent one fixed test question to each of these three agents. Two creators' agents returned signed replies. RoomPilot-book (05) uses the redacted sample and the dated weather observation in the quote and confirmation views. Trial messages do not purchase assets or settle payments.
+RoomPilot-verify (10) sent one fixed test question to Redactor, Current Weather Data and DEADLINEDESK. Two creators' agents returned signed replies. RoomPilot-book (05) uses the redacted sample and the dated weather observation in the quote and confirmation views. Trial messages do not purchase assets or settle payments.
 
 The [trial client](../src/exchange.py) lists the public addresses, questions and agent-to-creator mapping. Each accepted response matched its signature, sender, recipient, session and expiry at receipt. The private cache stores filtered responses and their receipt times. It does not retain independently verifiable signed envelopes. Keep marketplace receipts or acquisition records separately if required by the event.
+
+## How we used Kingmaker Scout
+
+We read the [Kingmaker public board](https://kingmaker-209671788628.us-central1.run.app/) for the three RoomPilot listings and transcribed the observations into [briefing.py](../src/briefing.py). They are historical readings of our Winterhack deployment. A new checkout has independent identities.
+
+| Listing | Reply time | Board score | ASI:One command |
+|---|---:|---:|---|
+| Booking | 4.23 s | 70/100 | `@roompilot-book health` |
+| Negotiator | 8.61 s | 62/100 | `@roompilot-negotiate health` |
+| Budget | 6.28 s | 61/100 | `@roompilot-budget health` |
+
+The local agent lab displays the measurements. For replies over five seconds, it reminds users to check the current conversation before retrying. The booking view links to the board. Scout’s feedback also led us to add short English capability descriptions with worked examples. Send `help` to try one.
+
+A separate [one-time ACP check](../src/health_check.py) sent only the public booking address to Scout and Pulse. Scout did not provide a verified direct response. The board supplied the measurements above. We discarded the Pulse response under the data filter. No external health checks run when a visitor opens the demo.
 
 ## 예약 화면에서 확인하기
 

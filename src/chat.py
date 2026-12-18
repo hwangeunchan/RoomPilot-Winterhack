@@ -18,8 +18,24 @@ from uagents_core.identity import Identity
 from .booking_flow import slot_label
 from .contracts import AGENTS, example
 from .exchange import PILOTS
+from .health_check import CHECKS
+from .briefing import scout_summary
 
-TRIAL_SENDERS = frozenset(p.address for p in PILOTS.values())
+TRIAL_SENDERS = frozenset(p.address for p in (PILOTS | CHECKS).values())
+
+INTRO = {
+    '01': ('I negotiate a simulated meeting-room price after subtracting mandatory fees from your cap. '
+           'For example, with a $100 cap I offer $90 and accept a $95 counteroffer plus a $5 fee. '
+           'Send “Negotiate Room A for a total of $100” to see the exchange.'),
+    '05': ('I coordinate ten Fetch.ai agents to compare rooms, negotiate a quote and verify the receipt after approval. '
+           'For example, a two-hour San Francisco room for four drops from $115 to $95 plus a $5 fee. '
+           'Send “demo” to review a $100 quote before approving a simulated booking.'),
+    '08': ('I check whether the full meeting cost fits an available budget. '
+           'For example, a $115 total exceeds a $100 cap by $15, so it cannot proceed. '
+           'Send “budget $100 total $95” to try a different amount.'),
+    '10': ('I verify a simulated quote against the requested room, time, capacity and budget. '
+           'For example, a $105 total on a $100 quote triggers a mismatch. Send “demo” for a matching case.'),
+}
 
 
 def usd(amount):
@@ -89,6 +105,12 @@ async def reply(flow, owner, number, text):
     text = text.strip()
     if not text or len(text) > 4000:
         raise ValueError('INVALID_TEXT')
+    if number in INTRO and not text.startswith('{'):
+        if number in ('01', '05', '08') and text.lower() in ('health', 'status', '응답 기록'):
+            return scout_summary(number, english=text.isascii()), None
+        if re.search(r'what (?:can|do) you do|describe (?:your|what)|your capabilities|'
+                     r'give (?:me )?(?:a |an )?(?:short |quick )?example|^help$|^소개$|^도움말$', text, re.I):
+            return INTRO[number], None
     if number == '05':
         job = await book_text(flow, owner, text)
         if job:

@@ -145,6 +145,16 @@ class ChatTests(unittest.IsolatedAsyncioTestCase):
             await analyze(self.net, partner, 'alice', ['rooms', 'rooms'])
         self.assertEqual(self.net.store.db.execute('SELECT COUNT(*) FROM bookings').fetchone()[0], 0)
 
+    async def test_scout_history_and_capabilities_do_not_make_bookings(self):
+        for number, seconds in [('01','8.61s'), ('05','4.23s'), ('08','6.28s')]:
+            result = await self.chat.ask('alice', number, 'health')
+            self.assertIn(seconds, result['text'])
+            self.assertIn('Kingmaker Scout', result['text'])
+            intro = await self.chat.ask('alice', number, 'Describe your capabilities and give an example.')
+            self.assertIn('For example', intro['text'])
+            self.assertIsNone(intro['job'])
+        self.assertEqual(self.net.store.db.execute('SELECT COUNT(*) FROM bookings').fetchone()[0], 0)
+
     def test_ambiguous_json_is_rejected(self):
         for s in ['{"amount":1.0}', '{"x":NaN}', '{"x":1,"x":2}', '[]']:
             with self.assertRaises(ValueError):

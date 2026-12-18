@@ -18,6 +18,7 @@ from uagents.registration import BatchAlmanacApiRegistrationPolicy
 from .analysis_run import analyze
 from .asi import TextModel
 from .booking_flow import Booking
+from .briefing import published_check
 from .chat import Chat
 from .config import identities, settings
 from .contracts import AGENTS, ROOT, example
@@ -121,7 +122,8 @@ async def create_app(cfg, *, asi=False):
 
     async def agents(request):
         return web.json_response(dict(agents=[
-            dict(id=i, name=name, address=net.agents[i].address, action=action, payload=example(action))
+            dict(id=i, name=name, address=net.agents[i].address, action=action, payload=example(action),
+                 winterhack_check=published_check(i))
             for i, (name, action) in AGENTS.items()], mode='demo', asi=asi))
 
     async def job(request):
