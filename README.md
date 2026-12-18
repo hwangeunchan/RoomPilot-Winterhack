@@ -18,7 +18,7 @@ Ten Fetch.ai uAgents handle the 18-step workflow. The demo uses a simulated supp
 
 The local console also simulates a missing reply, a changed price and a mismatched receipt. The [coordinator](src/booking_flow.py) checks the existing operation when a response goes missing. The [store](src/store.py) keeps the funds on hold if the receipt differs from the approved quote.
 
-Try individual checks in a new ASI:One chat with `@roompilot-negotiate demo`, `@roompilot-budget $100 $115` or `@roompilot-verify demo`.
+Try individual checks in a new ASI:One chat with `@roompilot-negotiate demo`, `@roompilot-budget $100 $115` or `@roompilot-verify demo`. [See the four-agent ASI:One transcript](https://asi1.ai/shared-chat/15a88d00-4031-40c7-bbbe-907cb9ad4de6) for the $15 overrun, negotiation, verification and Scout lookup.
 
 ## How external agents can help
 
@@ -85,7 +85,9 @@ Open [the booking console](http://127.0.0.1:8765/) or [the agent lab](http://127
 MAILBOX_AGENTS=01,02,03,04,05,06,08,10 .venv/bin/python -m src.main --mailbox --port 18765
 ```
 
-Mailbox 실행 중에는 프로세스를 계속 켜 두세요. 웹 콘솔은 별도 프로세스에서 실행하며 8765 포트를 인터넷에 노출하지 마세요. HTTPS로 직접 운영하는 경우에는 `PUBLIC_ENDPOINT`에 끝 경로가 `/submit`인 HTTPS URL을 지정하고 `--public`을 사용합니다. Mailbox와 HTTPS는 각각 독립된 실행 방식입니다.
+Mac에서 이미 등록한 에이전트를 다시 연결할 때는 원래 프로젝트 폴더의 [RoomPilot-Mailbox.command](RoomPilot-Mailbox.command)를 사용하세요. `.env`의 `MAILBOX_AGENTS` 목록과 `data/seeds.json`이 유지되어야 같은 주소로 연결됩니다. 공개 ZIP은 비밀키를 제외하므로 새 주소가 생성됩니다.
+
+Mailbox 실행 중에는 Mac이 깨어 있고 인터넷에 연결되어 있어야 합니다. 웹 콘솔은 별도 프로세스에서 실행하며 8765 포트를 인터넷에 노출하지 마세요. HTTPS로 직접 운영하는 경우에는 `PUBLIC_ENDPOINT`에 끝 경로가 `/submit`인 HTTPS URL을 지정하고 `--public`을 사용합니다. Mailbox와 HTTPS는 각각 독립된 실행 방식입니다.
 
 브라우저에서는 서명 쿠키, 원격 채팅에서는 발신 주소와 세션 ID 조합으로 작업 소유자를 구분합니다. 실제 개인정보나 결제 정보를 입력하지 마세요. 비밀 키, 시드, 세션 서명 키와 작업 기록이 담긴 `.env`와 `data/`는 공개 저장소에서 제외하세요.
 
