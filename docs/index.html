@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>RoomPilot · Winterhack demo</title>
+  <meta name="description" content="Watch ten Fetch.ai agents negotiate a San Francisco meeting room down to $100, request approval in chat and check the receipt.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='11' fill='%232659F4'/%3E%3Cpath d='M5 17 30 6 19 31l-3-11z' fill='white'/%3E%3Cpath d='M16 20 30 6 13 19l-1 7Z' fill='%239ccfff'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --ink:#0d2144; --blue:#2452df; --line:#d5dfef; --muted:#485e7a;
+      font:16px/1.56 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+      color:var(--ink); background:#f5f8fe;
+    }
+    * {box-sizing:border-box}
+    body {margin:0;background:linear-gradient(180deg,#fff 0,#f4f8ff 54%,#f9fbff 100%);min-height:100vh}
+    a {color:var(--blue);text-decoration-thickness:1px;text-underline-offset:4px}
+    a:hover {color:#122e8e}
+    :focus-visible {outline:3px solid #a84300;outline-offset:5px;border-radius:4px}
+    svg {display:block;flex:none}
+    .shell {width:min(1320px,90%);margin:auto}
+    header,nav,.logo,.links,.meta,footer,.button,.times,button {display:flex;align-items:center}
+    header,footer,.meta {justify-content:space-between;gap:12px}
+    header {padding:24px 0;border-bottom:1px solid var(--line)}
+    nav,.links {gap:24px;flex-wrap:wrap}
+    .logo {gap:9px;letter-spacing:-.055em;font-size:24px;font-weight:780}
+    header a,footer a {text-decoration:none;color:var(--ink);font-weight:600;font-size:14px}
+    header a:hover,footer a:hover {text-decoration:underline}
+    .hero {display:grid;grid-template-columns:minmax(0, .88fr) minmax(0,1.8fr);gap:clamp(24px,4.3vw,76px);align-items:center;padding:clamp(38px,5.2vw,84px) 0}
+    .eyebrow,.meta,.num,button span {font:600 12px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+    .eyebrow {color:var(--blue);letter-spacing:.095em;text-transform:uppercase;margin:0;display:flex;gap:10px;align-items:center}
+    .eyebrow::before {content:"";background:var(--blue);width:24px;height:2px}
+    h1,h2,h3,p,figure {margin:0}
+    h1 {font-size:clamp(42px,4.45vw,66px);line-height:1.035;font-weight:750;letter-spacing:-.062em;margin:20px 0;text-wrap:balance}
+    h1 em {color:var(--blue);font-style:normal}
+    .summary {font-size:clamp(16px,1.24vw,19px);line-height:1.56;color:var(--muted);max-width:39ch;text-wrap:pretty}
+    .button {width:fit-content;justify-content:center;gap:14px;background:var(--blue);color:white;box-shadow:0 5px 14px #1748cc22;border-radius:12px;padding:14px 19px;font-weight:650;text-decoration:none;margin-top:26px}
+    .button:hover {background:#183eac;color:white}
+    .disclaimer {font-size:13px;margin:12px 0 0;color:var(--muted)}
+    video {display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0a1936;border-radius:17px;box-shadow:0 18px 42px #0d25591c,0 0 0 1px #102c5815}
+    .meta {margin:16px 1px 0;flex-wrap:wrap;color:var(--muted)}
+    .meta a {font:600 14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+    .times {gap:5px 19px;flex-wrap:wrap;margin-top:8px}
+    [hidden] {display:none!important}
+    button {padding:7px 0;gap:6px;font:inherit;font-size:13px;line-height:1.4;font-weight:600;color:var(--ink);background:none;border:0;cursor:pointer}
+    button span {color:var(--blue);font-variant-numeric:tabular-nums}
+    button:hover {text-decoration:underline;text-underline-offset:4px}
+    .try {background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(24px,3.3vw,48px);box-shadow:0 6px 22px #11264105}
+    h2 {font-size:clamp(24px,2.35vw,34px);letter-spacing:-.045em;line-height:1.18}
+    ol {list-style:none;display:grid;grid-template-columns:.9fr 1.22fr .9fr;padding:0;margin:27px 0 0}
+    li {padding:0 clamp(16px,2.3vw,36px);min-width:0}
+    li+li {border-left:1px solid var(--line)}
+    li:first-child {padding-left:0}
+    li:last-child {padding-right:0}
+    h3 {font-size:17px;letter-spacing:-.025em;display:flex;align-items:baseline;gap:10px;margin-bottom:8px}
+    .num {color:var(--blue)}
+    li p, details {color:var(--muted);font-size:15px}
+    code {display:block;overflow-wrap:anywhere;user-select:all;width:fit-content;margin-top:13px;background:#edf3ff;color:#183c9d;font:600 13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:8px 11px;border-radius:8px}
+    details {margin-top:28px;border-top:1px solid var(--line);padding-top:20px}
+    summary {color:var(--ink);font-size:14px;font-weight:600;cursor:pointer;width:fit-content}
+    details p {max-width:85ch;margin-top:12px}
+    footer {padding:28px 0 36px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+    @media(max-width:980px){
+      .shell {width:min(790px,90%)}
+      .hero {grid-template-columns:1fr;gap:28px;padding:36px 0}
+      .copy {display:grid;grid-template-columns:1fr auto;column-gap:24px;align-items:center}
+      h1,.eyebrow {grid-column:1/-1}
+      h1 {margin:13px 0}
+      .summary {max-width:none}.button{margin:0}
+      .disclaimer {grid-column:1/-1;margin-top:10px}
+    }
+    @media(max-width:720px){
+      .copy {display:block}
+      .hero {gap:22px;padding:28px 0}
+      h1 {font-size:clamp(36px,8vw,48px)}
+      header {padding:15px 0} nav {gap:14px}
+      .logo {font-size:20px;gap:6px} .logo svg {width:29px;height:29px}
+      header a {font-size:13px}
+      .button {margin-top:16px;font-size:14px;padding:11px 14px}
+      .summary {font-size:16px}
+      .disclaimer {font-size:12px}
+      video {border-radius:12px}
+      .times {gap:0 14px}
+      .meta {margin-top:11px}
+      .meta a {font-size:13px}
+      .try {padding:21px}
+      ol {grid-template-columns:1fr;margin-top:21px}
+      li {padding:16px 0}
+      li:first-child {padding-top:0}
+      li:last-child {padding-bottom:0}
+      li+li {border-left:none;border-top:1px solid var(--line)}
+      details {margin-top:18px;padding-top:14px}
+      footer {align-items:start;flex-direction:column-reverse}
+    }
+    @media(max-width:370px){
+      header {align-items:start;flex-direction:column}
+      .eyebrow {font-size:11px}
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="logo">
+        <svg aria-hidden="true" viewBox="0 0 36 36" width="36" height="36">
+          <rect width="36" height="36" rx="11" fill="#2659f4"/>
+          <path d="M5 17 30 6 19 31l-3-11z" fill="white"/>
+          <path d="M16 20 30 6 13 19l-1 7Z" fill="#9ccfff"/>
+        </svg>
+        RoomPilot
+      </div>
+      <nav aria-label="Project links">
+        <a href="https://agentverse.ai/agents/details/agent1q034wllseu8mr0zkcz898n5078c38hsvp3t5gstlhu8rx3adcawlwsvg888/profile">Agentverse</a>
+        <a href="https://github.com/hwangeunchan/RoomPilot-Winterhack">GitHub ↗</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="title">
+        <div class="copy">
+          <p class="eyebrow">Fetch.ai · Winterhack 2026</p>
+          <h1 id="title">A $115 room.<br><em>A $100 budget.</em></h1>
+          <p class="summary">Ten agents find a time for four people, negotiate a lower rate and check the receipt. You approve the final price in chat.</p>
+          <a class="button" href="https://asi1.ai/shared-chat/ea094c41-deb8-49bc-88eb-4d690ed486d0">
+            Read the ASI:One chat
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14 14 4M5 4h9v9"/></svg>
+          </a>
+          <p class="disclaimer">Simulated room inventory, reservations and payments.</p>
+        </div>
+        <figure>
+          <video id="film" width="1600" height="900" controls playsinline preload="metadata" aria-label="RoomPilot booking walkthrough" aria-describedby="film-info">
+            <source src="./RoomPilot-demo.mp4" type="video/mp4">
+            <a href="./RoomPilot-demo.mp4">Watch the MP4 video</a>
+          </video>
+          <figcaption>
+            <div class="meta" id="film-info">
+              <span>02:50 &nbsp; / &nbsp; Product demo</span>
+              <a href="./RoomPilot-demo.mp4" download>Download MP4 ↓</a>
+            </div>
+            <div class="times" role="group" aria-label="Play a video chapter" hidden>
+              <button type="button" data-t="17.5"><span>0:18</span> Agents</button>
+              <button type="button" data-t="52.5"><span>0:53</span> Negotiation</button>
+              <button type="button" data-t="65"><span>1:05</span> Approval</button>
+              <button type="button" data-t="90"><span>1:30</span> Recovery</button>
+              <button type="button" data-t="122.5"><span>2:03</span> Chat</button>
+            </div>
+          </figcaption>
+        </figure>
+      </section>
+      <section class="try" aria-labelledby="try">
+        <h2 id="try">Try the booking in <a href="https://asi1.ai/">ASI:One</a></h2>
+        <ol>
+          <li>
+            <h3><span class="num">01</span> Request a quote</h3>
+            <p>Start a new chat and mention the booking agent. The demo looks for two hours in San Francisco next Friday.</p>
+            <code>@roompilot-book demo</code>
+          </li>
+          <li>
+            <h3><span class="num">02</span> Approve the terms</h3>
+            <p>Review the $95 rate and $5 fee. Replace both placeholders with the IDs from your reply. Send this in the same chat within five minutes.</p>
+            <code>@roompilot-book approve &lt;job_id&gt; &lt;approval_id&gt;</code>
+          </li>
+          <li>
+            <h3><span class="num">03</span> Check the receipt</h3>
+            <p>Look for <strong>CONFIRMED</strong> and the reservation number. If the receipt differs from the approved quote, RoomPilot pauses settlement for review.</p>
+          </li>
+        </ol>
+        <details>
+          <summary>Read the video summary</summary>
+          <p>Four people need a room from 2 to 4 pm Pacific. Two options cost $115 and $120. The negotiation agent proposes $90 for Room A. The simulated supplier counters at $95 before the $5 fee. The $100 total fits the budget and saves $15 on the original quote.</p>
+          <p>Approval triggers a budget hold. The booking agent sends one request and checks the receipt against the terms. If the supplier’s reply is lost, RoomPilot looks up the original request. If the receipt says $105, it keeps the hold and flags the mismatch. A matching receipt leads to settlement and a confirmation in the same chat.</p>
+        </details>
+      </section>
+    </main>
+    <footer>
+      <span>RoomPilot &nbsp;·&nbsp; San Francisco &nbsp;·&nbsp; Fetch.ai uAgents</span>
+      <div class="links">
+        <a href="https://github.com/hwangeunchan/RoomPilot-Winterhack/blob/HEAD/ARCHITECTURE.md">Architecture</a>
+        <a href="https://github.com/hwangeunchan/RoomPilot-Winterhack/blob/HEAD/docs/TRADING.md">External agent trials</a>
+      </div>
+    </footer>
+  </div>
+  <script>
+    const film = document.querySelector('#film');
+    const chapters = document.querySelector('.times');
+    chapters.hidden = false;
+    chapters.addEventListener('click', event => {
+      const chapter = event.target.closest('button');
+      if (!chapter) return;
+      film.currentTime = Number(chapter.dataset.t);
+      film.play().catch(() => film.focus());
+    });
+  </script>
+</body>
+</html>

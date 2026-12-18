@@ -1,0 +1,4 @@
+uagents==0.25.5
+uagents-core==0.4.13
+pydantic==2.14.4
+jsonschema==4.26.0

@@ -1,0 +1,1968 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Winterhack | v1 agent messages",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/TaskRequest"
+    },
+    {
+      "$ref": "#/$defs/TaskResult"
+    }
+  ],
+  "$defs": {
+    "Slot": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        },
+        "end": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        }
+      },
+      "required": [
+        "start",
+        "end"
+      ]
+    },
+    "Quote": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "quote_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,100}$"
+        },
+        "provider_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,100}$"
+        },
+        "resource_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,100}$"
+        },
+        "slot": {
+          "$ref": "#/$defs/Slot"
+        },
+        "capacity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "base_minor": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000000
+        },
+        "fee_minor": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000000
+        },
+        "tax_minor": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000000
+        },
+        "total_minor": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000000
+        },
+        "refund_minor": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000000
+        },
+        "cancel_terms": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        }
+      },
+      "required": [
+        "quote_id",
+        "provider_id",
+        "resource_id",
+        "slot",
+        "capacity",
+        "currency",
+        "base_minor",
+        "fee_minor",
+        "tax_minor",
+        "total_minor",
+        "refund_minor",
+        "cancel_terms",
+        "expires_at"
+      ]
+    },
+    "Candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "provider_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,100}$"
+        },
+        "resource_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,100}$"
+        },
+        "slot": {
+          "$ref": "#/$defs/Slot"
+        },
+        "capacity": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "base_minor": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000000
+        },
+        "fee_minor": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000000000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tax_minor": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000000000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "price_unit": {
+          "enum": [
+            "hour",
+            "stay"
+          ]
+        },
+        "cancel_terms": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "available": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "checked_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        }
+      },
+      "required": [
+        "provider_id",
+        "resource_id",
+        "slot",
+        "capacity",
+        "base_minor",
+        "fee_minor",
+        "tax_minor",
+        "currency",
+        "price_unit",
+        "cancel_terms",
+        "available",
+        "source",
+        "checked_at"
+      ]
+    },
+    "Constraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "slot": {
+          "$ref": "#/$defs/Slot"
+        },
+        "people": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "limit_minor": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000000
+        }
+      },
+      "required": [
+        "slot",
+        "people",
+        "currency",
+        "limit_minor"
+      ]
+    },
+    "Issue": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,100}$"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "retryable": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "retryable"
+      ]
+    },
+    "schedule_input": {
+      "title": "04 / schedule",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "free": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/Slot"
+            },
+            "minItems": 1,
+            "maxItems": 100
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "zone": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "duration_min": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "buffer_min": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000000
+        }
+      },
+      "required": [
+        "free",
+        "zone",
+        "duration_min",
+        "buffer_min"
+      ]
+    },
+    "search_input": {
+      "title": "02 / search",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "query": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "area": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "slots": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Slot"
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "people": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        }
+      },
+      "required": [
+        "query",
+        "area",
+        "slots",
+        "people",
+        "limit"
+      ]
+    },
+    "translate_input": {
+      "title": "06 / translate",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "source_lang": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "target_lang": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "preserve": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "minItems": 0,
+          "maxItems": 100
+        }
+      },
+      "required": [
+        "text",
+        "source_lang",
+        "target_lang",
+        "preserve"
+      ]
+    },
+    "compare_input": {
+      "title": "03 / compare",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "candidates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Candidate"
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "conditions": {
+          "$ref": "#/$defs/Constraints"
+        },
+        "order": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "total",
+              "cancellation"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 100
+        }
+      },
+      "required": [
+        "candidates",
+        "conditions",
+        "order"
+      ]
+    },
+    "negotiate_input": {
+      "title": "01 / negotiate",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "candidate": {
+          "$ref": "#/$defs/Candidate"
+        },
+        "max_base_minor": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000000
+        },
+        "target_base_minor": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000000
+        },
+        "round_limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "authorization_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.:-]{1,100}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "candidate",
+        "max_base_minor",
+        "target_base_minor",
+        "round_limit",
+        "authorization_ref"
+      ]
+    },
+    "budget_check_input": {
+      "title": "08 / budget.check",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "budget_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,100}$"
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "base_minor": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000000
+        },
+        "fee_minor": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000000
+        },
+        "tax_minor": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000000
+        }
+      },
+      "required": [
+        "budget_id",
+        "currency",
+        "base_minor",
+        "fee_minor",
+        "tax_minor"
+      ]
+    },
+    "budget_hold_input": {
+      "title": "08 / budget.hold",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "budget_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,100}$"
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "approval_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,100}$"
+        },
+        "quote_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,100}$"
+        },
+        "operation_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,100}$"
+        },
+        "amount_minor": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000000
+        }
+      },
+      "required": [
+        "budget_id",
+        "currency",
+        "approval_id",
+        "quote_id",
+        "operation_id",
+        "amount_minor"
+      ]
+    },
+    "budget_commit_input": {
+      "title": "08 / budget.commit",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "hold_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,100}$"
+        },
+        "operation_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,100}$"
+        }
+      },
+      "required": [
+        "hold_id",
+        "operation_id"
+      ]
+    },
+    "budget_release_input": {
+      "title": "08 / budget.release",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "hold_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,100}$"
+        },
+        "operation_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,100}$"
+        }
+      },
+      "required": [
+        "hold_id",
+        "operation_id"
+      ]
+    },
+    "verify_input": {
+      "title": "10 / verify",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "expected": {
+          "$ref": "#/$defs/Constraints"
+        },
+        "quote": {
+          "$ref": "#/$defs/Quote"
+        },
+        "receipt": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quote"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "minItems": 0,
+          "maxItems": 100
+        }
+      },
+      "required": [
+        "expected",
+        "quote",
+        "receipt",
+        "evidence"
+      ]
+    },
+    "book_prepare_input": {
+      "title": "05 / book.prepare",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "intent": {
+          "enum": [
+            "create",
+            "change",
+            "cancel"
+          ]
+        },
+        "prior_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.:-]{1,100}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "conditions": {
+          "$ref": "#/$defs/Constraints"
+        },
+        "quote": {
+          "$ref": "#/$defs/Quote"
+        },
+        "budget_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,100}$"
+        }
+      },
+      "required": [
+        "intent",
+        "prior_ref",
+        "conditions",
+        "quote",
+        "budget_id"
+      ],
+      "if": {
+        "properties": {
+          "intent": {
+            "const": "create"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "prior_ref": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "prior_ref": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.:-]{1,100}$"
+          }
+        }
+      }
+    },
+    "book_decide_input": {
+      "title": "05 / book.decide",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "quote_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,100}$"
+        },
+        "approval_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,100}$"
+        },
+        "choice": {
+          "enum": [
+            "approve",
+            "reject"
+          ]
+        }
+      },
+      "required": [
+        "quote_id",
+        "approval_id",
+        "choice"
+      ]
+    },
+    "book_status_input": {
+      "title": "05 / book.status",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "operation_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,100}$"
+        }
+      },
+      "required": [
+        "operation_id"
+      ]
+    },
+    "summarize_input": {
+      "title": "07 / summarize",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64000
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "language": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "max_lines": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "required_facts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "minItems": 0,
+          "maxItems": 100
+        }
+      },
+      "required": [
+        "text",
+        "source",
+        "language",
+        "max_lines",
+        "required_facts"
+      ]
+    },
+    "notify_subscribe_input": {
+      "title": "09 / notify.subscribe",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "topic": {
+          "enum": [
+            "confirmed",
+            "price_lte"
+          ]
+        },
+        "resource_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,100}$"
+        },
+        "threshold_minor": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000000000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "once_only": {
+          "type": "boolean"
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "channel": {
+          "enum": [
+            "session",
+            "test"
+          ]
+        },
+        "consent_ref": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,100}$"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        }
+      },
+      "required": [
+        "topic",
+        "resource_id",
+        "threshold_minor",
+        "once_only",
+        "currency",
+        "channel",
+        "consent_ref",
+        "expires_at"
+      ],
+      "if": {
+        "properties": {
+          "topic": {
+            "const": "price_lte"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "threshold_minor": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000000000000
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "threshold_minor": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    "notify_deliver_input": {
+      "title": "09 / notify.deliver",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "subscription_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,100}$"
+        },
+        "event_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,100}$"
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "subscription_id",
+        "event_id",
+        "body"
+      ]
+    },
+    "notify_unsubscribe_input": {
+      "title": "09 / notify.unsubscribe",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "subscription_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,100}$"
+        }
+      },
+      "required": [
+        "subscription_id"
+      ]
+    },
+    "TaskRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "v1"
+        },
+        "job_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,100}$"
+        },
+        "step_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,100}$"
+        },
+        "action": {
+          "enum": [
+            "schedule",
+            "search",
+            "translate",
+            "compare",
+            "negotiate",
+            "budget.check",
+            "budget.hold",
+            "budget.commit",
+            "budget.release",
+            "verify",
+            "book.prepare",
+            "book.decide",
+            "book.status",
+            "summarize",
+            "notify.subscribe",
+            "notify.deliver",
+            "notify.unsubscribe"
+          ]
+        },
+        "deadline": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        },
+        "payload": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "version",
+        "job_id",
+        "step_id",
+        "action",
+        "deadline",
+        "payload"
+      ],
+      "oneOf": [
+        {
+          "properties": {
+            "action": {
+              "const": "schedule"
+            },
+            "payload": {
+              "$ref": "#/$defs/schedule_input"
+            }
+          }
+        },
+        {
+          "properties": {
+            "action": {
+              "const": "search"
+            },
+            "payload": {
+              "$ref": "#/$defs/search_input"
+            }
+          }
+        },
+        {
+          "properties": {
+            "action": {
+              "const": "translate"
+            },
+            "payload": {
+              "$ref": "#/$defs/translate_input"
+            }
+          }
+        },
+        {
+          "properties": {
+            "action": {
+              "const": "compare"
+            },
+            "payload": {
+              "$ref": "#/$defs/compare_input"
+            }
+          }
+        },
+        {
+          "properties": {
+            "action": {
+              "const": "negotiate"
+            },
+            "payload": {
+              "$ref": "#/$defs/negotiate_input"
+            }
+          }
+        },
+        {
+          "properties": {
+            "action": {
+              "const": "budget.check"
+            },
+            "payload": {
+              "$ref": "#/$defs/budget_check_input"
+            }
+          }
+        },
+        {
+          "properties": {
+            "action": {
+              "const": "budget.hold"
+            },
+            "payload": {
+              "$ref": "#/$defs/budget_hold_input"
+            }
+          }
+        },
+        {
+          "properties": {
+            "action": {
+              "const": "budget.commit"
+            },
+            "payload": {
+              "$ref": "#/$defs/budget_commit_input"
+            }
+          }
+        },
+        {
+          "properties": {
+            "action": {
+              "const": "budget.release"
+            },
+            "payload": {
+              "$ref": "#/$defs/budget_release_input"
+            }
+          }
+        },
+        {
+          "properties": {
+            "action": {
+              "const": "verify"
+            },
+            "payload": {
+              "$ref": "#/$defs/verify_input"
+            }
+          }
+        },
+        {
+          "properties": {
+            "action": {
+              "const": "book.prepare"
+            },
+            "payload": {
+              "$ref": "#/$defs/book_prepare_input"
+            }
+          }
+        },
+        {
+          "properties": {
+            "action": {
+              "const": "book.decide"
+            },
+            "payload": {
+              "$ref": "#/$defs/book_decide_input"
+            }
+          }
+        },
+        {
+          "properties": {
+            "action": {
+              "const": "book.status"
+            },
+            "payload": {
+              "$ref": "#/$defs/book_status_input"
+            }
+          }
+        },
+        {
+          "properties": {
+            "action": {
+              "const": "summarize"
+            },
+            "payload": {
+              "$ref": "#/$defs/summarize_input"
+            }
+          }
+        },
+        {
+          "properties": {
+            "action": {
+              "const": "notify.subscribe"
+            },
+            "payload": {
+              "$ref": "#/$defs/notify_subscribe_input"
+            }
+          }
+        },
+        {
+          "properties": {
+            "action": {
+              "const": "notify.deliver"
+            },
+            "payload": {
+              "$ref": "#/$defs/notify_deliver_input"
+            }
+          }
+        },
+        {
+          "properties": {
+            "action": {
+              "const": "notify.unsubscribe"
+            },
+            "payload": {
+              "$ref": "#/$defs/notify_unsubscribe_input"
+            }
+          }
+        }
+      ]
+    },
+    "schedule_output": {
+      "title": "04 / schedule",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "slots": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Slot"
+          },
+          "minItems": 0,
+          "maxItems": 100
+        },
+        "zone": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "slots",
+        "zone"
+      ]
+    },
+    "search_output": {
+      "title": "02 / search",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "candidates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Candidate"
+          },
+          "minItems": 0,
+          "maxItems": 100
+        }
+      },
+      "required": [
+        "candidates"
+      ]
+    },
+    "translate_output": {
+      "title": "06 / translate",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "translated_text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "flags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "minItems": 0,
+          "maxItems": 100
+        }
+      },
+      "required": [
+        "translated_text",
+        "flags"
+      ]
+    },
+    "compare_output": {
+      "title": "03 / compare",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ranking": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "resource_id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_.:-]{1,100}$"
+              },
+              "total_minor": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000000000000
+              },
+              "eligible": {
+                "type": "boolean"
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              }
+            },
+            "required": [
+              "resource_id",
+              "total_minor",
+              "eligible",
+              "reason"
+            ]
+          },
+          "minItems": 0,
+          "maxItems": 100
+        },
+        "excluded": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "minItems": 0,
+          "maxItems": 100
+        }
+      },
+      "required": [
+        "ranking",
+        "excluded"
+      ]
+    },
+    "negotiate_output": {
+      "title": "01 / negotiate",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "outcome": {
+          "enum": [
+            "DRAFT",
+            "QUOTED",
+            "DECLINED"
+          ]
+        },
+        "quote": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quote"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "history": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "minItems": 0,
+          "maxItems": 100
+        }
+      },
+      "required": [
+        "outcome",
+        "quote",
+        "history"
+      ],
+      "if": {
+        "properties": {
+          "outcome": {
+            "const": "QUOTED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "quote": {
+            "$ref": "#/$defs/Quote"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "quote": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    "budget_check_output": {
+      "title": "08 / budget.check",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "decision": {
+          "enum": [
+            "ALLOW",
+            "OVER_LIMIT"
+          ]
+        },
+        "available_minor": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000000
+        },
+        "total_minor": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000000
+        },
+        "max_base_minor": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000000000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "decision",
+        "available_minor",
+        "total_minor",
+        "max_base_minor"
+      ]
+    },
+    "budget_hold_output": {
+      "title": "08 / budget.hold",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "hold_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,100}$"
+        },
+        "amount_minor": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000000000
+        },
+        "state": {
+          "const": "HELD"
+        }
+      },
+      "required": [
+        "hold_id",
+        "amount_minor",
+        "state"
+      ]
+    },
+    "budget_commit_output": {
+      "title": "08 / budget.commit",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "hold_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,100}$"
+        },
+        "state": {
+          "const": "COMMITTED"
+        }
+      },
+      "required": [
+        "hold_id",
+        "state"
+      ]
+    },
+    "budget_release_output": {
+      "title": "08 / budget.release",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "hold_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,100}$"
+        },
+        "state": {
+          "const": "RELEASED"
+        }
+      },
+      "required": [
+        "hold_id",
+        "state"
+      ]
+    },
+    "verify_output": {
+      "title": "10 / verify",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "verdict": {
+          "enum": [
+            "PASS",
+            "MISMATCH",
+            "UNKNOWN"
+          ]
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "field": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              },
+              "result": {
+                "enum": [
+                  "PASS",
+                  "MISMATCH",
+                  "UNKNOWN"
+                ]
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4000
+              }
+            },
+            "required": [
+              "field",
+              "result",
+              "source"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 100
+        }
+      },
+      "required": [
+        "verdict",
+        "checks"
+      ]
+    },
+    "book_prepare_output": {
+      "title": "05 / book.prepare",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "const": "AWAITING_APPROVAL"
+        },
+        "quote_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,100}$"
+        },
+        "approval_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,100}$"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+        }
+      },
+      "required": [
+        "state",
+        "quote_id",
+        "approval_id",
+        "expires_at"
+      ]
+    },
+    "book_decide_output": {
+      "title": "05 / book.decide",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "enum": [
+            "DRAFT",
+            "QUOTED",
+            "AWAITING_APPROVAL",
+            "APPROVED",
+            "HELD",
+            "SUBMITTING",
+            "UNKNOWN",
+            "VERIFYING",
+            "CONFIRMED",
+            "REVIEW_REQUIRED",
+            "REJECTED",
+            "FAILED"
+          ]
+        },
+        "operation_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.:-]{1,100}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "state",
+        "operation_id"
+      ]
+    },
+    "book_status_output": {
+      "title": "05 / book.status",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "state": {
+          "enum": [
+            "DRAFT",
+            "QUOTED",
+            "AWAITING_APPROVAL",
+            "APPROVED",
+            "HELD",
+            "SUBMITTING",
+            "UNKNOWN",
+            "VERIFYING",
+            "CONFIRMED",
+            "REVIEW_REQUIRED",
+            "REJECTED",
+            "FAILED"
+          ]
+        },
+        "provider_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.:-]{1,100}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "confirmed": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Quote"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "state",
+        "provider_ref",
+        "confirmed"
+      ],
+      "if": {
+        "properties": {
+          "state": {
+            "const": "CONFIRMED"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "provider_ref": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.:-]{1,100}$"
+          },
+          "confirmed": {
+            "$ref": "#/$defs/Quote"
+          }
+        }
+      }
+    },
+    "summarize_output": {
+      "title": "07 / summarize",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "minItems": 0,
+          "maxItems": 100
+        },
+        "missing": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          },
+          "minItems": 0,
+          "maxItems": 100
+        }
+      },
+      "required": [
+        "summary",
+        "sources",
+        "missing"
+      ]
+    },
+    "notify_subscribe_output": {
+      "title": "09 / notify.subscribe",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "subscription_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,100}$"
+        }
+      },
+      "required": [
+        "subscription_id"
+      ]
+    },
+    "notify_deliver_output": {
+      "title": "09 / notify.deliver",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "delivery_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,100}$"
+        },
+        "delivery_status": {
+          "enum": [
+            "QUEUED",
+            "SENT",
+            "DUPLICATE",
+            "UNKNOWN"
+          ]
+        }
+      },
+      "required": [
+        "delivery_id",
+        "delivery_status"
+      ]
+    },
+    "notify_unsubscribe_output": {
+      "title": "09 / notify.unsubscribe",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "active": {
+          "const": false
+        }
+      },
+      "required": [
+        "active"
+      ]
+    },
+    "TaskResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "v1"
+        },
+        "job_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,100}$"
+        },
+        "step_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]{1,100}$"
+        },
+        "action": {
+          "enum": [
+            "schedule",
+            "search",
+            "translate",
+            "compare",
+            "negotiate",
+            "budget.check",
+            "budget.hold",
+            "budget.commit",
+            "budget.release",
+            "verify",
+            "book.prepare",
+            "book.decide",
+            "book.status",
+            "summarize",
+            "notify.subscribe",
+            "notify.deliver",
+            "notify.unsubscribe"
+          ]
+        },
+        "status": {
+          "enum": [
+            "DONE",
+            "NEEDS_INPUT",
+            "FAILED",
+            "PENDING",
+            "APPROVAL_REQUIRED"
+          ]
+        },
+        "payload": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "version",
+        "job_id",
+        "step_id",
+        "action",
+        "status",
+        "payload"
+      ],
+      "oneOf": [
+        {
+          "properties": {
+            "action": {
+              "const": "schedule"
+            },
+            "payload": {
+              "$ref": "#/$defs/schedule_output"
+            },
+            "status": {
+              "const": "DONE"
+            }
+          }
+        },
+        {
+          "properties": {
+            "action": {
+              "const": "search"
+            },
+            "payload": {
+              "$ref": "#/$defs/search_output"
+            },
+            "status": {
+              "const": "DONE"
+            }
+          }
+        },
+        {
+          "properties": {
+            "action": {
+              "const": "translate"
+            },
+            "payload": {
+              "$ref": "#/$defs/translate_output"
+            },
+            "status": {
+              "const": "DONE"
+            }
+          }
+        },
+        {
+          "properties": {
+            "action": {
+              "const": "compare"
+            },
+            "payload": {
+              "$ref": "#/$defs/compare_output"
+            },
+            "status": {
+              "const": "DONE"
+            }
+          }
+        },
+        {
+          "properties": {
+            "action": {
+              "const": "negotiate"
+            },
+            "payload": {
+              "$ref": "#/$defs/negotiate_output"
+            },
+            "status": {
+              "const": "DONE"
+            }
+          }
+        },
+        {
+          "properties": {
+            "action": {
+              "const": "budget.check"
+            },
+            "payload": {
+              "$ref": "#/$defs/budget_check_output"
+            },
+            "status": {
+              "const": "DONE"
+            }
+          }
+        },
+        {
+          "properties": {
+            "action": {
+              "const": "budget.hold"
+            },
+            "payload": {
+              "$ref": "#/$defs/budget_hold_output"
+            },
+            "status": {
+              "const": "DONE"
+            }
+          }
+        },
+        {
+          "properties": {
+            "action": {
+              "const": "budget.commit"
+            },
+            "payload": {
+              "$ref": "#/$defs/budget_commit_output"
+            },
+            "status": {
+              "const": "DONE"
+            }
+          }
+        },
+        {
+          "properties": {
+            "action": {
+              "const": "budget.release"
+            },
+            "payload": {
+              "$ref": "#/$defs/budget_release_output"
+            },
+            "status": {
+              "const": "DONE"
+            }
+          }
+        },
+        {
+          "properties": {
+            "action": {
+              "const": "verify"
+            },
+            "payload": {
+              "$ref": "#/$defs/verify_output"
+            },
+            "status": {
+              "const": "DONE"
+            }
+          }
+        },
+        {
+          "properties": {
+            "action": {
+              "const": "book.prepare"
+            },
+            "payload": {
+              "$ref": "#/$defs/book_prepare_output"
+            },
+            "status": {
+              "const": "DONE"
+            }
+          }
+        },
+        {
+          "properties": {
+            "action": {
+              "const": "book.decide"
+            },
+            "payload": {
+              "$ref": "#/$defs/book_decide_output"
+            },
+            "status": {
+              "const": "DONE"
+            }
+          }
+        },
+        {
+          "properties": {
+            "action": {
+              "const": "book.status"
+            },
+            "payload": {
+              "$ref": "#/$defs/book_status_output"
+            },
+            "status": {
+              "const": "DONE"
+            }
+          }
+        },
+        {
+          "properties": {
+            "action": {
+              "const": "summarize"
+            },
+            "payload": {
+              "$ref": "#/$defs/summarize_output"
+            },
+            "status": {
+              "const": "DONE"
+            }
+          }
+        },
+        {
+          "properties": {
+            "action": {
+              "const": "notify.subscribe"
+            },
+            "payload": {
+              "$ref": "#/$defs/notify_subscribe_output"
+            },
+            "status": {
+              "const": "DONE"
+            }
+          }
+        },
+        {
+          "properties": {
+            "action": {
+              "const": "notify.deliver"
+            },
+            "payload": {
+              "$ref": "#/$defs/notify_deliver_output"
+            },
+            "status": {
+              "const": "DONE"
+            }
+          }
+        },
+        {
+          "properties": {
+            "action": {
+              "const": "notify.unsubscribe"
+            },
+            "payload": {
+              "$ref": "#/$defs/notify_unsubscribe_output"
+            },
+            "status": {
+              "const": "DONE"
+            }
+          }
+        },
+        {
+          "properties": {
+            "status": {
+              "enum": [
+                "NEEDS_INPUT",
+                "FAILED",
+                "PENDING",
+                "APPROVAL_REQUIRED"
+              ]
+            },
+            "payload": {
+              "$ref": "#/$defs/Issue"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,914 @@
+{
+  "clock": "2027-01-05T20:00:00Z",
+  "preconditions": [
+    "R17: demo only, owner U1, B1 has USD 100. C1 authorizes a nonbinding offer. C2 authorizes one reply in the same chat.",
+    "After S09 simulate the owner approving Q2. After S11 the test provider creates CONF17. After S18 simulate delivery acknowledgment.",
+    "R18: same owner of SUB1. R19: independent OP2 / H2, provider confirmed no booking."
+  ],
+  "trace": [
+    {
+      "request": {
+        "version": "v1",
+        "job_id": "R17",
+        "step_id": "S01",
+        "action": "schedule",
+        "deadline": "2027-01-05T20:03:00Z",
+        "payload": {
+          "free": [
+            [
+              {
+                "start": "2027-01-08T21:00:00Z",
+                "end": "2027-01-09T00:00:00Z"
+              }
+            ],
+            [
+              {
+                "start": "2027-01-08T22:00:00Z",
+                "end": "2027-01-09T01:00:00Z"
+              }
+            ],
+            [
+              {
+                "start": "2027-01-08T20:00:00Z",
+                "end": "2027-01-09T00:00:00Z"
+              }
+            ],
+            [
+              {
+                "start": "2027-01-08T22:00:00Z",
+                "end": "2027-01-09T02:00:00Z"
+              }
+            ]
+          ],
+          "zone": "America/Los_Angeles",
+          "duration_min": 120,
+          "buffer_min": 0
+        }
+      },
+      "result": {
+        "version": "v1",
+        "job_id": "R17",
+        "step_id": "S01",
+        "action": "schedule",
+        "status": "DONE",
+        "payload": {
+          "slots": [
+            {
+              "start": "2027-01-08T22:00:00Z",
+              "end": "2027-01-09T00:00:00Z"
+            }
+          ],
+          "zone": "America/Los_Angeles"
+        }
+      }
+    },
+    {
+      "request": {
+        "version": "v1",
+        "job_id": "R17",
+        "step_id": "S02",
+        "action": "search",
+        "deadline": "2027-01-05T20:03:00Z",
+        "payload": {
+          "query": "meeting room",
+          "area": "San Francisco",
+          "slots": [
+            {
+              "start": "2027-01-08T22:00:00Z",
+              "end": "2027-01-09T00:00:00Z"
+            }
+          ],
+          "people": 4,
+          "limit": 2
+        }
+      },
+      "result": {
+        "version": "v1",
+        "job_id": "R17",
+        "step_id": "S02",
+        "action": "search",
+        "status": "DONE",
+        "payload": {
+          "candidates": [
+            {
+              "provider_id": "demo",
+              "resource_id": "A",
+              "slot": {
+                "start": "2027-01-08T22:00:00Z",
+                "end": "2027-01-09T00:00:00Z"
+              },
+              "capacity": 4,
+              "base_minor": 5500,
+              "fee_minor": 500,
+              "tax_minor": 0,
+              "currency": "USD",
+              "price_unit": "hour",
+              "cancel_terms": "Free cancellation until 24 hours before start.",
+              "available": true,
+              "source": "demo://rooms/A",
+              "checked_at": "2027-01-05T20:00:00Z"
+            },
+            {
+              "provider_id": "demo",
+              "resource_id": "B",
+              "slot": {
+                "start": "2027-01-08T22:00:00Z",
+                "end": "2027-01-09T00:00:00Z"
+              },
+              "capacity": 4,
+              "base_minor": 12000,
+              "fee_minor": 0,
+              "tax_minor": 0,
+              "currency": "USD",
+              "price_unit": "stay",
+              "cancel_terms": "Free cancellation until 24 hours before start.",
+              "available": true,
+              "source": "demo://rooms/B",
+              "checked_at": "2027-01-05T20:00:00Z"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "version": "v1",
+        "job_id": "R17",
+        "step_id": "S03",
+        "action": "translate",
+        "deadline": "2027-01-05T20:03:00Z",
+        "payload": {
+          "text": "Free cancellation until 24 hours before start.",
+          "source_lang": "en",
+          "target_lang": "ko",
+          "preserve": []
+        }
+      },
+      "result": {
+        "version": "v1",
+        "job_id": "R17",
+        "step_id": "S03",
+        "action": "translate",
+        "status": "DONE",
+        "payload": {
+          "translated_text": "이용 시작 24시간 전까지 무료 취소",
+          "flags": []
+        }
+      }
+    },
+    {
+      "request": {
+        "version": "v1",
+        "job_id": "R17",
+        "step_id": "S04",
+        "action": "compare",
+        "deadline": "2027-01-05T20:03:00Z",
+        "payload": {
+          "candidates": [
+            {
+              "provider_id": "demo",
+              "resource_id": "A",
+              "slot": {
+                "start": "2027-01-08T22:00:00Z",
+                "end": "2027-01-09T00:00:00Z"
+              },
+              "capacity": 4,
+              "base_minor": 5500,
+              "fee_minor": 500,
+              "tax_minor": 0,
+              "currency": "USD",
+              "price_unit": "hour",
+              "cancel_terms": "Free cancellation until 24 hours before start.",
+              "available": true,
+              "source": "demo://rooms/A",
+              "checked_at": "2027-01-05T20:00:00Z"
+            },
+            {
+              "provider_id": "demo",
+              "resource_id": "B",
+              "slot": {
+                "start": "2027-01-08T22:00:00Z",
+                "end": "2027-01-09T00:00:00Z"
+              },
+              "capacity": 4,
+              "base_minor": 12000,
+              "fee_minor": 0,
+              "tax_minor": 0,
+              "currency": "USD",
+              "price_unit": "stay",
+              "cancel_terms": "Free cancellation until 24 hours before start.",
+              "available": true,
+              "source": "demo://rooms/B",
+              "checked_at": "2027-01-05T20:00:00Z"
+            }
+          ],
+          "conditions": {
+            "slot": {
+              "start": "2027-01-08T22:00:00Z",
+              "end": "2027-01-09T00:00:00Z"
+            },
+            "people": 4,
+            "currency": "USD",
+            "limit_minor": 10000
+          },
+          "order": [
+            "total",
+            "cancellation"
+          ]
+        }
+      },
+      "result": {
+        "version": "v1",
+        "job_id": "R17",
+        "step_id": "S04",
+        "action": "compare",
+        "status": "DONE",
+        "payload": {
+          "ranking": [
+            {
+              "resource_id": "A",
+              "total_minor": 11500,
+              "eligible": false,
+              "reason": "OVER_LIMIT"
+            },
+            {
+              "resource_id": "B",
+              "total_minor": 12000,
+              "eligible": false,
+              "reason": "OVER_LIMIT"
+            }
+          ],
+          "excluded": []
+        }
+      }
+    },
+    {
+      "request": {
+        "version": "v1",
+        "job_id": "R17",
+        "step_id": "S05",
+        "action": "budget.check",
+        "deadline": "2027-01-05T20:03:00Z",
+        "payload": {
+          "budget_id": "B1",
+          "currency": "USD",
+          "base_minor": 11000,
+          "fee_minor": 500,
+          "tax_minor": 0
+        }
+      },
+      "result": {
+        "version": "v1",
+        "job_id": "R17",
+        "step_id": "S05",
+        "action": "budget.check",
+        "status": "DONE",
+        "payload": {
+          "decision": "OVER_LIMIT",
+          "available_minor": 10000,
+          "total_minor": 11500,
+          "max_base_minor": 9500
+        }
+      }
+    },
+    {
+      "request": {
+        "version": "v1",
+        "job_id": "R17",
+        "step_id": "S06",
+        "action": "negotiate",
+        "deadline": "2027-01-05T20:03:00Z",
+        "payload": {
+          "candidate": {
+            "provider_id": "demo",
+            "resource_id": "A",
+            "slot": {
+              "start": "2027-01-08T22:00:00Z",
+              "end": "2027-01-09T00:00:00Z"
+            },
+            "capacity": 4,
+            "base_minor": 5500,
+            "fee_minor": 500,
+            "tax_minor": 0,
+            "currency": "USD",
+            "price_unit": "hour",
+            "cancel_terms": "Free cancellation until 24 hours before start.",
+            "available": true,
+            "source": "demo://rooms/A",
+            "checked_at": "2027-01-05T20:00:00Z"
+          },
+          "max_base_minor": 9500,
+          "target_base_minor": 9000,
+          "round_limit": 2,
+          "authorization_ref": "C1"
+        }
+      },
+      "result": {
+        "version": "v1",
+        "job_id": "R17",
+        "step_id": "S06",
+        "action": "negotiate",
+        "status": "DONE",
+        "payload": {
+          "outcome": "QUOTED",
+          "quote": {
+            "quote_id": "Q2",
+            "provider_id": "demo",
+            "resource_id": "A",
+            "slot": {
+              "start": "2027-01-08T22:00:00Z",
+              "end": "2027-01-09T00:00:00Z"
+            },
+            "capacity": 4,
+            "currency": "USD",
+            "base_minor": 9500,
+            "fee_minor": 500,
+            "tax_minor": 0,
+            "total_minor": 10000,
+            "refund_minor": 0,
+            "cancel_terms": "Free cancellation until 24 hours before start.",
+            "expires_at": "2027-01-05T20:10:00Z"
+          },
+          "history": [
+            "USD 90 for the full two hours",
+            "USD 95 for the full two hours plus USD 5 fee"
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "version": "v1",
+        "job_id": "R17",
+        "step_id": "S07",
+        "action": "budget.check",
+        "deadline": "2027-01-05T20:03:00Z",
+        "payload": {
+          "budget_id": "B1",
+          "currency": "USD",
+          "base_minor": 9500,
+          "fee_minor": 500,
+          "tax_minor": 0
+        }
+      },
+      "result": {
+        "version": "v1",
+        "job_id": "R17",
+        "step_id": "S07",
+        "action": "budget.check",
+        "status": "DONE",
+        "payload": {
+          "decision": "ALLOW",
+          "available_minor": 10000,
+          "total_minor": 10000,
+          "max_base_minor": 9500
+        }
+      }
+    },
+    {
+      "request": {
+        "version": "v1",
+        "job_id": "R17",
+        "step_id": "S08",
+        "action": "verify",
+        "deadline": "2027-01-05T20:03:00Z",
+        "payload": {
+          "expected": {
+            "slot": {
+              "start": "2027-01-08T22:00:00Z",
+              "end": "2027-01-09T00:00:00Z"
+            },
+            "people": 4,
+            "currency": "USD",
+            "limit_minor": 10000
+          },
+          "quote": {
+            "quote_id": "Q2",
+            "provider_id": "demo",
+            "resource_id": "A",
+            "slot": {
+              "start": "2027-01-08T22:00:00Z",
+              "end": "2027-01-09T00:00:00Z"
+            },
+            "capacity": 4,
+            "currency": "USD",
+            "base_minor": 9500,
+            "fee_minor": 500,
+            "tax_minor": 0,
+            "total_minor": 10000,
+            "refund_minor": 0,
+            "cancel_terms": "Free cancellation until 24 hours before start.",
+            "expires_at": "2027-01-05T20:10:00Z"
+          },
+          "receipt": null,
+          "evidence": [
+            "demo://quotes/Q2"
+          ]
+        }
+      },
+      "result": {
+        "version": "v1",
+        "job_id": "R17",
+        "step_id": "S08",
+        "action": "verify",
+        "status": "DONE",
+        "payload": {
+          "verdict": "PASS",
+          "checks": [
+            {
+              "field": "capacity",
+              "result": "PASS",
+              "source": "demo://quotes/Q2"
+            },
+            {
+              "field": "slot",
+              "result": "PASS",
+              "source": "demo://quotes/Q2"
+            },
+            {
+              "field": "total_minor",
+              "result": "PASS",
+              "source": "demo://quotes/Q2"
+            },
+            {
+              "field": "currency",
+              "result": "PASS",
+              "source": "demo://quotes/Q2"
+            },
+            {
+              "field": "cancel_terms",
+              "result": "PASS",
+              "source": "demo://quotes/Q2"
+            },
+            {
+              "field": "resource_id",
+              "result": "PASS",
+              "source": "demo://quotes/Q2"
+            },
+            {
+              "field": "expires_at",
+              "result": "PASS",
+              "source": "demo://quotes/Q2"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "version": "v1",
+        "job_id": "R17",
+        "step_id": "S09",
+        "action": "book.prepare",
+        "deadline": "2027-01-05T20:03:00Z",
+        "payload": {
+          "intent": "create",
+          "prior_ref": null,
+          "conditions": {
+            "slot": {
+              "start": "2027-01-08T22:00:00Z",
+              "end": "2027-01-09T00:00:00Z"
+            },
+            "people": 4,
+            "currency": "USD",
+            "limit_minor": 10000
+          },
+          "quote": {
+            "quote_id": "Q2",
+            "provider_id": "demo",
+            "resource_id": "A",
+            "slot": {
+              "start": "2027-01-08T22:00:00Z",
+              "end": "2027-01-09T00:00:00Z"
+            },
+            "capacity": 4,
+            "currency": "USD",
+            "base_minor": 9500,
+            "fee_minor": 500,
+            "tax_minor": 0,
+            "total_minor": 10000,
+            "refund_minor": 0,
+            "cancel_terms": "Free cancellation until 24 hours before start.",
+            "expires_at": "2027-01-05T20:10:00Z"
+          },
+          "budget_id": "B1"
+        }
+      },
+      "result": {
+        "version": "v1",
+        "job_id": "R17",
+        "step_id": "S09",
+        "action": "book.prepare",
+        "status": "DONE",
+        "payload": {
+          "state": "AWAITING_APPROVAL",
+          "quote_id": "Q2",
+          "approval_id": "AP1",
+          "expires_at": "2027-01-05T20:05:00Z"
+        }
+      }
+    },
+    {
+      "request": {
+        "version": "v1",
+        "job_id": "R17",
+        "step_id": "S10",
+        "action": "book.decide",
+        "deadline": "2027-01-05T20:03:00Z",
+        "payload": {
+          "quote_id": "Q2",
+          "approval_id": "AP1",
+          "choice": "approve"
+        }
+      },
+      "result": {
+        "version": "v1",
+        "job_id": "R17",
+        "step_id": "S10",
+        "action": "book.decide",
+        "status": "DONE",
+        "payload": {
+          "state": "APPROVED",
+          "operation_id": "OP1"
+        }
+      }
+    },
+    {
+      "request": {
+        "version": "v1",
+        "job_id": "R17",
+        "step_id": "S11",
+        "action": "budget.hold",
+        "deadline": "2027-01-05T20:03:00Z",
+        "payload": {
+          "budget_id": "B1",
+          "currency": "USD",
+          "approval_id": "AP1",
+          "quote_id": "Q2",
+          "operation_id": "OP1",
+          "amount_minor": 10000
+        }
+      },
+      "result": {
+        "version": "v1",
+        "job_id": "R17",
+        "step_id": "S11",
+        "action": "budget.hold",
+        "status": "DONE",
+        "payload": {
+          "hold_id": "H1",
+          "amount_minor": 10000,
+          "state": "HELD"
+        }
+      }
+    },
+    {
+      "request": {
+        "version": "v1",
+        "job_id": "R17",
+        "step_id": "S12",
+        "action": "book.status",
+        "deadline": "2027-01-05T20:03:00Z",
+        "payload": {
+          "operation_id": "OP1"
+        }
+      },
+      "result": {
+        "version": "v1",
+        "job_id": "R17",
+        "step_id": "S12",
+        "action": "book.status",
+        "status": "DONE",
+        "payload": {
+          "state": "VERIFYING",
+          "provider_ref": "CONF17",
+          "confirmed": {
+            "quote_id": "Q2",
+            "provider_id": "demo",
+            "resource_id": "A",
+            "slot": {
+              "start": "2027-01-08T22:00:00Z",
+              "end": "2027-01-09T00:00:00Z"
+            },
+            "capacity": 4,
+            "currency": "USD",
+            "base_minor": 9500,
+            "fee_minor": 500,
+            "tax_minor": 0,
+            "total_minor": 10000,
+            "refund_minor": 0,
+            "cancel_terms": "Free cancellation until 24 hours before start.",
+            "expires_at": "2027-01-05T20:10:00Z"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "version": "v1",
+        "job_id": "R17",
+        "step_id": "S13",
+        "action": "verify",
+        "deadline": "2027-01-05T20:03:00Z",
+        "payload": {
+          "expected": {
+            "slot": {
+              "start": "2027-01-08T22:00:00Z",
+              "end": "2027-01-09T00:00:00Z"
+            },
+            "people": 4,
+            "currency": "USD",
+            "limit_minor": 10000
+          },
+          "quote": {
+            "quote_id": "Q2",
+            "provider_id": "demo",
+            "resource_id": "A",
+            "slot": {
+              "start": "2027-01-08T22:00:00Z",
+              "end": "2027-01-09T00:00:00Z"
+            },
+            "capacity": 4,
+            "currency": "USD",
+            "base_minor": 9500,
+            "fee_minor": 500,
+            "tax_minor": 0,
+            "total_minor": 10000,
+            "refund_minor": 0,
+            "cancel_terms": "Free cancellation until 24 hours before start.",
+            "expires_at": "2027-01-05T20:10:00Z"
+          },
+          "receipt": {
+            "quote_id": "Q2",
+            "provider_id": "demo",
+            "resource_id": "A",
+            "slot": {
+              "start": "2027-01-08T22:00:00Z",
+              "end": "2027-01-09T00:00:00Z"
+            },
+            "capacity": 4,
+            "currency": "USD",
+            "base_minor": 9500,
+            "fee_minor": 500,
+            "tax_minor": 0,
+            "total_minor": 10000,
+            "refund_minor": 0,
+            "cancel_terms": "Free cancellation until 24 hours before start.",
+            "expires_at": "2027-01-05T20:10:00Z"
+          },
+          "evidence": [
+            "demo://receipts/CONF17"
+          ]
+        }
+      },
+      "result": {
+        "version": "v1",
+        "job_id": "R17",
+        "step_id": "S13",
+        "action": "verify",
+        "status": "DONE",
+        "payload": {
+          "verdict": "PASS",
+          "checks": [
+            {
+              "field": "capacity",
+              "result": "PASS",
+              "source": "demo://receipts/CONF17"
+            },
+            {
+              "field": "slot",
+              "result": "PASS",
+              "source": "demo://receipts/CONF17"
+            },
+            {
+              "field": "total_minor",
+              "result": "PASS",
+              "source": "demo://receipts/CONF17"
+            },
+            {
+              "field": "currency",
+              "result": "PASS",
+              "source": "demo://receipts/CONF17"
+            },
+            {
+              "field": "cancel_terms",
+              "result": "PASS",
+              "source": "demo://receipts/CONF17"
+            },
+            {
+              "field": "resource_id",
+              "result": "PASS",
+              "source": "demo://receipts/CONF17"
+            },
+            {
+              "field": "expires_at",
+              "result": "PASS",
+              "source": "demo://receipts/CONF17"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "request": {
+        "version": "v1",
+        "job_id": "R17",
+        "step_id": "S14",
+        "action": "budget.commit",
+        "deadline": "2027-01-05T20:03:00Z",
+        "payload": {
+          "hold_id": "H1",
+          "operation_id": "OP1"
+        }
+      },
+      "result": {
+        "version": "v1",
+        "job_id": "R17",
+        "step_id": "S14",
+        "action": "budget.commit",
+        "status": "DONE",
+        "payload": {
+          "hold_id": "H1",
+          "state": "COMMITTED"
+        }
+      }
+    },
+    {
+      "request": {
+        "version": "v1",
+        "job_id": "R17",
+        "step_id": "S15",
+        "action": "book.status",
+        "deadline": "2027-01-05T20:03:00Z",
+        "payload": {
+          "operation_id": "OP1"
+        }
+      },
+      "result": {
+        "version": "v1",
+        "job_id": "R17",
+        "step_id": "S15",
+        "action": "book.status",
+        "status": "DONE",
+        "payload": {
+          "state": "CONFIRMED",
+          "provider_ref": "CONF17",
+          "confirmed": {
+            "quote_id": "Q2",
+            "provider_id": "demo",
+            "resource_id": "A",
+            "slot": {
+              "start": "2027-01-08T22:00:00Z",
+              "end": "2027-01-09T00:00:00Z"
+            },
+            "capacity": 4,
+            "currency": "USD",
+            "base_minor": 9500,
+            "fee_minor": 500,
+            "tax_minor": 0,
+            "total_minor": 10000,
+            "refund_minor": 0,
+            "cancel_terms": "Free cancellation until 24 hours before start.",
+            "expires_at": "2027-01-05T20:10:00Z"
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "version": "v1",
+        "job_id": "R17",
+        "step_id": "S16",
+        "action": "summarize",
+        "deadline": "2027-01-05T20:03:00Z",
+        "payload": {
+          "text": "CONF17, A, 2027-01-08 14:00-16:00 PST, USD 100. Free cancellation until 24 hours before start.",
+          "source": "demo://receipts/CONF17",
+          "language": "ko",
+          "max_lines": 3,
+          "required_facts": [
+            "resource",
+            "time",
+            "total",
+            "cancellation",
+            "reference"
+          ]
+        }
+      },
+      "result": {
+        "version": "v1",
+        "job_id": "R17",
+        "step_id": "S16",
+        "action": "summarize",
+        "status": "DONE",
+        "payload": {
+          "summary": "A실 · 2027-01-08 14:00-16:00 PST\n총 USD 100 · 24시간 전까지 무료 취소\n확정 번호 CONF17",
+          "sources": [
+            "demo://receipts/CONF17"
+          ],
+          "missing": []
+        }
+      }
+    },
+    {
+      "request": {
+        "version": "v1",
+        "job_id": "R17",
+        "step_id": "S17",
+        "action": "notify.subscribe",
+        "deadline": "2027-01-05T20:03:00Z",
+        "payload": {
+          "topic": "confirmed",
+          "resource_id": "A",
+          "threshold_minor": null,
+          "once_only": true,
+          "currency": "USD",
+          "channel": "session",
+          "consent_ref": "C2",
+          "expires_at": "2027-01-05T20:30:00Z"
+        }
+      },
+      "result": {
+        "version": "v1",
+        "job_id": "R17",
+        "step_id": "S17",
+        "action": "notify.subscribe",
+        "status": "DONE",
+        "payload": {
+          "subscription_id": "SUB1"
+        }
+      }
+    },
+    {
+      "request": {
+        "version": "v1",
+        "job_id": "R17",
+        "step_id": "S18",
+        "action": "notify.deliver",
+        "deadline": "2027-01-05T20:03:00Z",
+        "payload": {
+          "subscription_id": "SUB1",
+          "event_id": "OP1.confirmed",
+          "body": "A실 · 2027-01-08 14:00-16:00 PST\n총 USD 100 · 24시간 전까지 무료 취소\n확정 번호 CONF17"
+        }
+      },
+      "result": {
+        "version": "v1",
+        "job_id": "R17",
+        "step_id": "S18",
+        "action": "notify.deliver",
+        "status": "DONE",
+        "payload": {
+          "delivery_id": "D1",
+          "delivery_status": "QUEUED"
+        }
+      }
+    },
+    {
+      "request": {
+        "version": "v1",
+        "job_id": "R18",
+        "step_id": "S01",
+        "action": "notify.unsubscribe",
+        "deadline": "2027-01-05T20:03:00Z",
+        "payload": {
+          "subscription_id": "SUB1"
+        }
+      },
+      "result": {
+        "version": "v1",
+        "job_id": "R18",
+        "step_id": "S01",
+        "action": "notify.unsubscribe",
+        "status": "DONE",
+        "payload": {
+          "active": false
+        }
+      }
+    },
+    {
+      "request": {
+        "version": "v1",
+        "job_id": "R19",
+        "step_id": "S01",
+        "action": "budget.release",
+        "deadline": "2027-01-05T20:03:00Z",
+        "payload": {
+          "hold_id": "H2",
+          "operation_id": "OP2"
+        }
+      },
+      "result": {
+        "version": "v1",
+        "job_id": "R19",
+        "step_id": "S01",
+        "action": "budget.release",
+        "status": "DONE",
+        "payload": {
+          "hold_id": "H2",
+          "state": "RELEASED"
+        }
+      }
+    }
+  ]
+}

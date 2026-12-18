@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>RoomPilot · 회의실 예약</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="sprite">
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+  <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-14 4h2m3 0h1m3 0h1M7 17h2m3 0h1"/></symbol>
+  <symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v1m0-15a3 3 0 0 1 0 6m2 3q4 1 4 6"/></symbol>
+  <symbol id="wallet" viewBox="0 0 24 24"><path d="M20 8a2 2 0 0 0-2-2H5a1.8 1.8 0 0 1 0-3l12-1v4M3.5 5v13a3 3 0 0 0 3 3H18a2 2 0 0 0 2-2v-2"/><path d="M22 11h-5a2.5 2.5 0 0 0 0 5h5z"/></symbol>
+  <symbol id="pulse" viewBox="0 0 24 24"><path d="M1 13h5l4-10 4 18 4-10 2 2h3"/></symbol>
+  <symbol id="flask" viewBox="0 0 24 24"><path d="M8 3h8M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8"/></symbol>
+  <symbol id="controls" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="compare" viewBox="0 0 24 24"><path d="M12 5v15m-6 0h12M3 7l18-2M5 7l-3 8q3 3 6 0L5 7m14-1-3 7q3 3 6 0l-3-7"/></symbol>
+  <symbol id="chat" viewBox="0 0 24 24"><path d="M3 18v-9a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v1a5 5 0 0 1-5 5H8l-5 3ZM9 18h8l4.5 3V10M7 9.5h.3m3.7 0h.3m3.7 0h.3"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="verified" viewBox="0 0 24 24"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5Z"/><path d="m8.5 11.5 2.5 2.5 4.7-5"/></symbol>
+  <symbol id="bell" viewBox="0 0 24 24"><path d="M6 10a6 6 0 0 1 12 0q0 4 3 7H3q3-3 3-7Zm4 10q2 2 4 0M12 2v2"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol>
+  <symbol id="note" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM9 11h6m-6 4h4M14 3v5h5"/></symbol>
+  <symbol id="refresh" viewBox="0 0 24 24"><path d="M20 11A8 8 0 1 0 19 17M20 5v6h-6"/></symbol>
+  <symbol id="add" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+  <symbol id="door" viewBox="0 0 24 24"><path d="M2 21h20M5 21V5l10-2v18M15 6h4v15m-7-9v1"/></symbol>
+  <symbol id="alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 3v1"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="m6 4 14 8-14 8Z"/></symbol>
+</svg>
+<header><div class="wrap bar">
+  <a href="#booking" class="brand" lang="en">
+    <svg viewBox="0 0 36 36" width="35" height="35" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#295af4"/><path d="M5 17 30 6 19 31l-3-11z" fill="white"/><path d="M16 20 30 6 13 19l-1 7Z" fill="#9ccfff"/></svg>
+    RoomPilot
+  </a>
+  <nav>
+    <a href="#booking" id="navBooking" aria-current="page"><svg><use href="#door"/></svg>예약 콘솔</a>
+    <a href="#lab" id="navLab"><svg><use href="#flask"/></svg>에이전트 실험실</a>
+  </nav>
+  <span class="connection" id="connection">연결 확인 중</span>
+</div></header>
+<main class="wrap">
+  <section id="booking">
+    <div class="title">
+      <div>
+        <h1>회의실 예약</h1>
+        <p>에이전트가 일정을 맞추고 가격을 협상하면, 최종 견적을 직접 승인하세요.</p>
+      </div>
+      <label class="select" id="scenarioBox">
+        <svg><use href="#controls"/></svg>
+        <select id="scenario" aria-label="시연 시나리오">
+          <option value="normal">기본 시나리오</option>
+          <option value="lost">응답 유실</option>
+          <option value="mismatch">확인서 불일치</option>
+          <option value="price_change">승인 후 가격 변경</option>
+        </select>
+        <svg><use href="#down"/></svg>
+      </label>
+    </div>
+    <div class="grid">
+      <div class="panel request">
+        <div class="hero">
+          <svg class="bay" viewBox="0 0 680 188" preserveAspectRatio="xMidYMid slice" role="img" aria-label="금문교와 샌프란시스코만 일러스트">
+            <defs>
+              <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#afdafa"/><stop offset=".51" stop-color="#d8edfc"/><stop offset=".83" stop-color="#ffe5c8"/></linearGradient>
+              <linearGradient id="sea" x2=".15" y2="1"><stop stop-color="#81c8e7"/><stop offset="1" stop-color="#3f90c3"/></linearGradient>
+              <linearGradient id="glow" x2="0" y2="1"><stop stop-color="#ffd980"/><stop offset="1" stop-color="#ffeac1"/></linearGradient>
+              <path id="wave" d="M0 0h57m9 0h16m12-4h31m-96 9h18m37 1h64"/>
+              <path id="gull" d="M0 0q5-1 9 3 3-5 8-5" stroke="#3c6482" stroke-width="1.7" stroke-linecap="round" fill="none"/>
+              <g id="tower">
+                <path d="M-11 121V1h4v121m14 0V1h4v120Z" fill="#b33931"/>
+                <path fill="#e65739" d="M-14 121V0h5v121m13 0V0h5v121ZM-11 6H7v5h-18zm0 16H7v5h-18zm0 16H7v5h-18zm0 16H7v5h-18zm0 16H7v5h-18zm0 16H7v5h-18zm0 16H7v5h-18z"/>
+                <path d="M-9 11H4M-9 27H4M-9 43H4M-9 59H4M-9 75H4M-9 91H4M-9 107H4" stroke="#9a342b" stroke-width="1.6"/>
+                <path d="M-14 123v-9H9v9" fill="#a63a2b"/><path d="M-19 124v-5h34v5Z" fill="#75433e"/>
+                <path d="M-12 0v-4m18 4v-4" stroke="#a63a2b" stroke-width="1.3"/>
+              </g>
+              <pattern id="strands" width="9" height="4" patternUnits="userSpaceOnUse"><path d="M1 0v4" stroke="#d45643" stroke-width=".9"/></pattern>
+            </defs>
+            <path fill="url(#sky)" d="M0 0h680v188H0z"/>
+            <circle cx="441" cy="90" r="45" fill="url(#glow)"/>
+            <path fill="#fff" opacity=".65" d="M255 45q5-6 13-5 5-12 17-6 14-19 31 1 8-3 15 5 11-1 14 5Zm211 8q3-7 10-5 10-17 28-6 6-3 15 5 9-1 14 6Zm107 9q7-9 25-7 7-14 24-9 17-27 46-5l12-4v25ZM145 104q9-9 22-6 9-19 34-9 14-10 22 5 13-3 20 4l20 6Z"/>
+            <use href="#gull" x="361" y="61"/><use href="#gull" transform="translate(387 49) scale(.72)"/><use href="#gull" transform="translate(340 49) scale(.53)"/>
+            <path fill="#98bbd4" d="m0 119 64-15 79 6 32 7 35 1 76-9 38 9 19-1 63 10 38-11 26-6 27 2 49-16 40 9 94-9v43H0Z"/>
+            <path fill="#739fc0" d="M110 138v-16h9v-6h15v7h11v-9h6v-5h3v-3h4v8h5v11h8V99h10v26h5v-10h5v-7h4V97h4v11h4v7h2v6h8v-19h8v24h6V95h5l1-4 1 4h5v26h5l7-44 5 44h3v-15h9v18h4V93q5-13 10 0v28h3v-11h13v14h5v-17h7v11h9v6h6v-9h7v10h12v-4h9v7h19v10Z"/>
+            <path d="m0 122 13-7 20 5 23-4 37 7 25 5 30 1 17-3 13 5 58-1 28-3 16 1 27 7 39 1H0Z" fill="#4888ab"/>
+            <path d="M0 135h680v53H0Z" fill="url(#sea)"/>
+            <path d="m412 135 65 1-20 3 33 2-19 1 10 1-14 2 26 2-43 2 25 2-14 2 32 4-71 2 32-3-44-1 27-2-35-3 20-3-18-1 22-2-26-2 27-3-25-2Z" fill="#fff0c1" opacity=".72"/>
+            <g fill="none" stroke="#caedfa" opacity=".63" stroke-width="1.4" stroke-linecap="round">
+              <use href="#wave" x="130" y="143"/><use href="#wave" x="243" y="153"/><use href="#wave" x="530" y="143"/><use href="#wave" x="360" y="174"/><use href="#wave" x="465" y="161"/><use href="#wave" x="161" y="178"/>
+            </g>
+            <path d="M205 126Q282 123 365 68Q459 152 562 24Q615 94 680 96V95L205 126Z" fill="url(#strands)"/>
+            <path d="M205 126Q282 123 365 68Q459 152 562 24Q615 94 680 96" fill="none" stroke="#cd422c" stroke-width="2.2"/>
+            <path d="M190 127 680 94v10L190 130Z" fill="#96382c"/><path d="M190 126 680 93v4L190 128Z" fill="#f96a41"/>
+            <use href="#tower" transform="translate(364 66) scale(.58)"/>
+            <use href="#tower" transform="translate(566 22) scale(1.03)"/>
+            <path d="M365 68Q459 152 574 24Q616 84 680 94" fill="none" stroke="#dd4d35" stroke-width="1.5"/>
+            <path d="m680 100-26 8-13 18-28 3-12 11-17 3 96 3Z" fill="#427f86"/>
+            <path d="m680 121-17 7-9 9-18 7-25 5-30 1-24 16 123-5Z" fill="#276478"/>
+            <path d="m0 110 47 9 38-1 37 9 29 11 25 2 24 12 24 2 20 10H0Z" fill="#3d8580"/>
+            <path d="m0 122 35 8 42 1 22 9 24 1 15 7 21 10 46 5 42 12 25 1 27 12H0Z" fill="#226370"/>
+            <path d="m0 152 36-2 26 9 38 2 31 10 41 6 46 11H0Zm680-13-22 8-22 12-57 5-19 11-28 5-10 8h158Z" fill="#16405b"/>
+            <path d="m330 157 10-21v21Zm12-16 7 16h-7Z" fill="#fffaf1"/><path d="m328 159 23-1-4 4h-15Z" fill="#285273"/>
+            <path d="m475 170 6-13v13Zm7-10 4 10h-4Z" fill="#fffaf1"/><path d="M473 171h15l-4 2h-8Z" fill="#285273"/>
+          </svg>
+          <div class="location"><span><svg><use href="#pin"/></svg>미국 캘리포니아</span><strong lang="en">San Francisco</strong></div>
+        </div>
+        <div class="body">
+          <div class="facts" aria-label="예약 조건">
+            <div><span><svg><use href="#calendar"/></svg>이용 날짜</span><strong id="date">금요일</strong></div>
+            <div><span><svg><use href="#time"/></svg>현지 시간</span><strong id="timeRange">14:00 – 16:00</strong></div>
+            <div><span><svg><use href="#people"/></svg>인원</span><strong>4명</strong></div>
+          </div>
+          <form id="plan">
+            <label class="row" for="limit">총예산 <small>세금과 수수료 포함</small></label>
+            <div class="money"><b>$</b><input id="limit" required type="number" step=".01" min="1" max="10000" value="100" inputmode="decimal"><span>USD</span></div>
+            <button class="primary wide" id="planButton">견적 요청하기 <svg><use href="#arrow"/></svg></button>
+            <p class="sub"><svg><use href="#lock"/></svg>할인 협상을 허용하며, 승인 전에는 예약이 진행되지 않습니다.</p>
+          </form>
+          <section id="outcome" hidden aria-live="polite" aria-atomic="true"></section>
+          <p id="error" role="alert" hidden></p>
+        </div>
+      </div>
+      <aside class="panel activity">
+        <div class="row"><h2><svg><use href="#pulse"/></svg>에이전트 활동</h2><span class="pill" id="status">대기 중</span></div>
+        <div id="trace"></div>
+      </aside>
+    </div>
+  </section>
+  <section id="lab" hidden>
+    <div class="title"><div><h1>에이전트 실험실</h1><p>에이전트를 선택하고 요청 데이터를 편집해 개별 동작을 확인하세요.</p></div></div>
+    <div class="grid labGrid">
+      <div class="panel picker" id="agents"></div>
+      <form class="panel tester" id="tester">
+        <div class="row"><h2 id="name">연결 확인 중</h2><code id="action"></code></div>
+        <p id="description"></p>
+        <p id="asiNotice" hidden>ASI:One 사용 중 · 입력한 본문이 전송되고 API 사용료가 발생할 수 있습니다.</p>
+        <p id="address"></p>
+        <div class="toggle">
+          <button type="button" id="chatMode" aria-pressed="true">채팅</button>
+          <button type="button" id="jsonMode" aria-pressed="false">JSON</button>
+        </div>
+        <div class="row"><label for="payload" id="inputLabel">메시지</label>
+          <button class="link" type="button" id="reset"><svg><use href="#refresh"/></svg>예시 복원</button>
+        </div>
+        <textarea required rows="11" id="payload" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea>
+        <button class="primary wide" disabled id="testButton"><svg><use href="#play"/></svg>단독 실행</button>
+        <p id="labError" role="alert" hidden></p>
+        <div id="result" hidden aria-live="polite"><h3>실행 결과</h3><pre></pre>
+          <button type="button" id="openJob" class="secondary wide" hidden>예약 콘솔에서 확인 <svg><use href="#arrow"/></svg></button>
+        </div>
+      </form>
+    </div>
+    <form class="panel tester" id="partners" hidden>
+      <h2>외부 자산 조합</h2>
+      <p>유형마다 하나씩 선택해 로컬 에이전트와 함께 분석하세요. 예약 콘솔과 별도로 실행됩니다.</p>
+      <div id="assetList"></div>
+      <label for="assetLimit">분석 예산</label>
+      <div class="money"><b>$</b><input id="assetLimit" required type="number" step=".01" min="1" max="10000" value="100" inputmode="decimal"><span>USD</span></div>
+      <button class="primary wide" id="partnerButton">선택한 자산 분석</button>
+      <p id="partnerError" role="alert" hidden></p>
+      <div id="partnerOutput" aria-live="polite"></div>
+    </form>
+  </section>
+  <footer><span>RoomPilot <span>·</span> Fetch.ai uAgents</span><span>시뮬레이션 모드 · 실제 예약 및 결제 없음</span></footer>
+</main>
+</body>
+</html>
